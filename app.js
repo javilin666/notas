@@ -21,15 +21,17 @@ server.post("/login",(req,res)=>{
     
     const correo = req.body.correo;
     const clave = req.body.clave;
+    const nombre = req.body.nombre;
+    const edad = req.body.edad;
 
     if ((correo=="demo@notas.com")&&(clave=="12345"))
     {
         const contenido = `
             <h1>BIENVENIDO AL SISTEMA DE NOTAS</h1>
-            <a href="/alumnos"><h2>Ver Alumnos</h2></a>
         `;
         res.send(cabecera+contenido+final);
     }
+    
     else{
         const contenido =`
         <h1>USUARIO O CLAVE INCORRECTO</h1>
@@ -37,6 +39,7 @@ server.post("/login",(req,res)=>{
         `;
         res.send(cabecera+contenido+final);
     }
+   
 });
 
 server.get("/alumnos",(req,res)=>{
@@ -288,7 +291,7 @@ server.post("/insertar_alumno",(req,res)=>{
     let alerta = ``;
     if(promedio < 4)
     {
-        alerta = `alert("⚠️ El alumno ${nombre_recibido} está REPROBADO con promedio ${promedio}");`;
+        alerta = `alert("El alumno ${nombre_recibido} está REPROBADO con promedio ${promedio}");`;
     }
 
     conexion.query("insert into alumnos(nombre,nota1,nota2,nota3,promedio) values(?,?,?,?,?)",[nombre_recibido,nota1_recibido,nota2_recibido,nota3_recibido,promedio],(error,data)=>{

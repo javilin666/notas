@@ -19,6 +19,14 @@
                             <td>Clave:</td><td><input type="password" name="clave"></td>
                         </tr>
                         <tr>
+                             <td>Nombre:</td><td><input type="text" name="nombre">
+                              <input type="text" id="usuario" placeholder="Mínimo 6 caracteres" oninput="validarUsuario()" onblur="revisarBaseDatosUsuario()" requierd/>
+                             <p id="msg-usuario" class="error-texto"></p></td>
+                        </tr>
+                        <tr>
+                            <td>Edad:</td><td><input type="number" name="edad"></td>
+                        </tr>
+                        <tr>
                             <td colspan="2" align="center">
                                 <input type="submit" value="Login">
                             </td>
