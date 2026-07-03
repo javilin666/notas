@@ -21,30 +21,10 @@ server.post("/login",(req,res)=>{
     
     const correo = req.body.correo;
     const clave = req.body.clave;
-
-    if ((correo=="demo@notas.com")&&(clave=="12345"))
-    {
-        const contenido = `
-            <h1>BIENVENIDO AL SISTEMA DE NOTAS</h1>
-        `;
-        res.send(cabecera+contenido+final);
-    }
-    
-    else{
-        const contenido =`
-        <h1>USUARIO, CLAVE, NOMBRE O EDAD INCORRECTOS</h1>
-        <input type="button" value="Volver" onClick="location='/';">
-        `;
-        res.send(cabecera+contenido+final);
-    }
-   
-});
-server.post("/login",(req,res)=>{
-    
     const nombre = req.body.nombre;
     const edad = req.body.edad;
 
-    if ((nombre=="Javiera")&&(edad=="20"))
+    if ((correo=="demo@notas.com")&&(clave=="12345")&&(req.body.nombre.length>=6)&&(req.body.edad>0))
     {
         const contenido = `
             <h1>BIENVENIDO AL SISTEMA DE NOTAS</h1>
@@ -61,6 +41,7 @@ server.post("/login",(req,res)=>{
     }
    
 });
+
 
 
 server.get("/alumnos",(req,res)=>{
