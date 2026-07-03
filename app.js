@@ -34,13 +34,36 @@ server.post("/login",(req,res)=>{
     
     else{
         const contenido =`
-        <h1>USUARIO O CLAVE INCORRECTO</h1>
+        <h1>USUARIO, CLAVE, NOMBRE O EDAD INCORRECTOS</h1>
         <input type="button" value="Volver" onClick="location='/';">
         `;
         res.send(cabecera+contenido+final);
     }
    
 });
+server.post("/login",(req,res)=>{
+    
+    const nombre = req.body.nombre;
+    const edad = req.body.edad;
+
+    if ((nombre=="Javiera")&&(edad=="20"))
+    {
+        const contenido = `
+            <h1>BIENVENIDO AL SISTEMA DE NOTAS</h1>
+        `;
+        res.send(cabecera+contenido+final);
+    }
+    
+    else{
+        const contenido =`
+        <h1>USUARIO, CLAVE, NOMBRE O EDAD INCORRECTOS</h1>
+        <input type="button" value="Volver" onClick="location='/';">
+        `;
+        res.send(cabecera+contenido+final);
+    }
+   
+});
+
 
 server.get("/alumnos",(req,res)=>{
 
