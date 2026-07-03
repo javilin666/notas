@@ -21,8 +21,6 @@ server.post("/login",(req,res)=>{
     
     const correo = req.body.correo;
     const clave = req.body.clave;
-    const nombre = req.body.nombre;
-    const edad = req.body.edad;
 
     if ((correo=="demo@notas.com")&&(clave=="12345"))
     {
